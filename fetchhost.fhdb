@@ -1,12 +1,42 @@
 {
     "fetchhost_db_version": "0.1.0",
-    "_comment": "db is updated and maintained at: https://github.com/aaronater10/fetchhost-db",
+    "db_schema": 1,
+    "min_app_version": "0.1.0",
+    "defaults": {
+        "elevate": false,
+        "err_match": ["command not found", "not found", "could not be found", "not installed"]
+    },
     "fetchhost_cmds": {
-        "help": {},
-        "network-local-ip": {},
-        "network-local-routes": {},
-        "system-cpu-info": {},
-        "system-disk-usage": {},
-        "system-info": {}
+        "Network": {
+            "help": "Network information",
+            "commands": {
+                "network-local-ip": {
+                    "help": "Show local ip(s)",
+                    "os_cmd": { "linux": ["network_local_ip"] }
+                },
+                "network-local-routes": {
+                    "help": "Show local network ip routes",
+                    "os_cmd": { "linux": ["network_local_routes"] }
+                }
+            }
+        },
+        "System": {
+            "help": "System information",
+            "commands": {
+                "system-cpu-info": {
+                    "help": "Show system cpu information",
+                    "os_cmd": { "linux": ["system_cpu_model"] }
+                },
+                "system-disk-usage": {
+                    "help": "System overall disk usage",
+                    "os_cmd": { "linux": ["system_disk_usage"] }
+                },
+                "system-info": {
+                    "help": "Show system information",
+                    "os_cmd": { "linux": ["system_model_info"] },
+                    "elevate": true
+                }
+            }
+        }
     }
 }

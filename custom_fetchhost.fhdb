@@ -1,0 +1,15 @@
+{
+    "disclaimer": [
+        "This file is for your own custom commands. You are solely responsible for every command you add here.",
+        "Custom commands run on the hosts you target, with the rights of the account you connect as.",
+        "fetchhost only allows commands it knows to be read-only, but no check can catch everything.",
+        "Custom commands may also run your own scripts or programs placed in /usr/local/libexec/fetchhost on a host.",
+        "fetchhost cannot see what those scripts do and does not check them. Only put files there that you trust.",
+        "Any harm, data loss or downtime caused by a command in this file is the responsibility of whoever added it.",
+        "The fetchhost authors and maintainers accept no liability for custom commands."
+    ],
+    "fetchhost_db_version": "0.1.0",
+    "db_schema": 1,
+    "min_app_version": "0.1.0",
+    "fetchhost_cmds": {}
+}

@@ -1,0 +1,6 @@
+{
+    "alias_db_version": "0.1.0",
+    "db_schema": 1,
+    "min_app_version": "0.1.0",
+    "alias_cmds": {}
+}
