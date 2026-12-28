@@ -1,0 +1,81 @@
+# Checks a proposed DB change the way the app does. It uses no secrets.
+name: check
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  check:
+    name: check the DB
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: db
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Only the sign workflow may change the manifest
+        working-directory: db
+        run: |
+          if ! git diff --quiet HEAD^1 HEAD -- db.manifest db.manifest.sig; then
+            echo "::error::db.manifest and db.manifest.sig are made by the sign workflow; leave them out"
+            exit 1
+          fi
+      # The newest official release, so unfinished app work cannot affect the
+      # DB. main is used only until the first official release is out.
+      - name: Pick the app version that checks the DB
+        id: app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          errors="$RUNNER_TEMP/errors.txt"
+          if tag="$(gh api repos/aaronater10/fetchhost/releases/latest --jq .tag_name 2> "$errors")"; then
+            if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::the newest app release has an unexpected tag"
+              exit 1
+            fi
+            ref="refs/tags/$tag"
+          elif grep -q 'HTTP 404' "$errors"; then
+            ref=refs/heads/main
+          else
+            cat "$errors"
+            echo "::error::could not find the newest app release"
+            exit 1
+          fi
+          echo "::notice::the DB is checked with fetchhost ${ref##*/}"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aaronater10/fetchhost
+          ref: ${{ steps.app.outputs.ref }}
+          path: app
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: app/go.mod
+          cache: false
+      - name: Check the DB
+        working-directory: app
+        run: go run ./build/dbtool check ../db
+      - name: The DB version must go up by one step
+        working-directory: db
+        env:
+          OLD: HEAD^1 # main, before this change
+        run: |
+          if git diff --quiet "$OLD" HEAD -- ':(glob)*.fhdb'; then
+            echo "no DB file changed"
+            exit 0
+          fi
+          old_file="$RUNNER_TEMP/old.fhdb"
+          : > "$old_file"
+          # Without a manifest nothing was signed yet, so this is the first version.
+          if [ -n "$(git ls-tree "$OLD" db.manifest)" ]; then
+            git show "$OLD:fetchhost.fhdb" > "$old_file"
+          fi
+          cd ../app
+          go run ./build/dbtool step ../db "$old_file"
