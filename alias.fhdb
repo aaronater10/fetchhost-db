@@ -3,8 +3,8 @@
     "db_schema": 1,
     "min_app_version": "0.1.0",
     "alias_cmds": {
-        "Simple": {
-            "help": "Quick checks that run one command",
+        "Aliases": {
+            "help": "Short names for other commands",
             "commands": {
                 "ip": {
                     "help": "Show local ip(s)",
