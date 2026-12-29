@@ -1,9 +1,9 @@
 {
     "manifest_version": 1,
-    "db_version": "0.1.0",
+    "db_version": "0.1.1",
     "files": {
         "alias.fhdb": "fe8e004c20501e92eaf10873564bc9ad0a5f302467da8190bd497b47936c5c0b",
-        "fetchhost.fhdb": "08860f8633bef69046dc1dac243df29e9f7b02633ef1dbfdf545b27cf4079d74",
-        "os_linux.fhdb": "6e9fba2a480f618344a60658974b60cf390edeaaac7de9ee2e1a15ed36e6f409"
+        "fetchhost.fhdb": "d135398ea0be578b084b098342f183daa99efbe2800aa3886905a107fdf66d36",
+        "os_linux.fhdb": "1d581434bbe9709179e4538e5615d39930361c2ae9bbf84b3d3196ef528e0c40"
     }
 }
