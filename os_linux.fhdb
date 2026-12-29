@@ -1,14 +1,14 @@
 {
-    "linux_db_version": "0.1.0",
+    "linux_db_version": "0.1.1",
     "db_schema": 1,
     "min_app_version": "0.1.0",
     "linux_cmds": {
         "network_local_ip": {
-            "cmd": "ip address | grep -Eiv \"loopback|bond0|inet6|link/ether|valid_lft|host lo|link/none|docker0|tun.*\" | grep -Ei \"inet\" | cut -f 6 -d ' ' | cut -f 1 -d \"/\"",
+            "cmd": "/sbin/ip -o -4 address show scope global | awk 'FILENAME == \"/proc/net/route\" {if ($2 == \"00000000\" && $8 == \"00000000\" && (main == \"\" || $7 + 0 < metric)) {main = $1; metric = $7 + 0}; next} $2 ~ /^(docker|podman|br-|veth|virbr|lxc|lxd|cni|cali|flannel|kube|tun|tap|wg|tailscale|zt)/ {next} {split($4, a, \"/\"); ip = a[1] \"\\n\"} $2 == main {used = used ip; next} $2 ~ /^bond/ {bond = bond ip; next} {other = other ip} END {printf \"%s\", (used ? used : (other ? other : bond))}' /proc/net/route -",
             "header": "Network: Local IP(s)"
         },
         "network_local_routes": {
-            "cmd": "ip route | grep -Eiv \"tun.*\"",
+            "cmd": "/sbin/ip route | grep -Eiv \"tun.*\"",
             "header": "Network: Local Routes"
         },
         "system_cpu_model": {
