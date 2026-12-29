@@ -1,5 +1,5 @@
 {
-    "fetchhost_db_version": "0.1.0",
+    "fetchhost_db_version": "0.1.1",
     "db_schema": 1,
     "min_app_version": "0.1.0",
     "defaults": {
